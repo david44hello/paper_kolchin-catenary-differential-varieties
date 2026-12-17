@@ -1,0 +1,499 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Kolchin's Catenary Conjecture Proved for Every Differential Variety},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\theoremstyle{plain}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[2][]{\renewcommand{\stmtname}{#2}\if\relax\detokenize{#1}\relax\begin{stmtplain}\else\begin{stmtplain}[#1]\fi}{\end{stmtplain}}
+
+\title[Kolchin's catenary conjecture]{Kolchin's Catenary Conjecture Proved for Every Differential Variety}
+\author{Dave Goel}
+\subjclass[2020]{Primary 12H05; Secondary 03C60, 13N15, 12J10}
+\keywords{Kolchin topology, differential algebraic varieties, catenary problem, Krull dimension, differential completeness, valued differential fields}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove Kolchin's catenary conjecture in characteristic zero for every finite number \(m\geq 1\) of commuting derivations. Through every point of an irreducible differential algebraic variety of differential dimension \(d\) there is a strictly increasing chain of irreducible differential subvarieties of ordinal length \(\omega^m\cdot d\) ending at the variety. No regularity hypothesis on the point or the variety is required. More generally, from any irreducible subvariety of differential dimension \(e<d\) the length \(\omega^m\cdot(d-e)\) is attained.
+
+We also prove that a Kolchin constructible set is closed if its intersection with every subvariety of differential dimension zero is closed there. This gives the conjectured criterion of Freitag, Le\'on S\'anchez and Simmons for differential completeness. We answer their openness question for finite maps by proving that every finite dominant morphism of irreducible affine algebraic varieties with normal target is Kolchin open.
+
+The central step deforms a valued specialization until a differential rational function acquires a differentially transcendental residue. We construct the valuation by weighted Taylor expansion and control the deformation by a growth theorem for iterated derivations with independent differential indeterminates. The tails of the lexicographic ordering of mixed derivatives of one parameter then give an entire block of length \(\omega^m\). Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{In Lean 4 we verify Lemma 3.1, the Noetherian property of the Kolchin topology (Section 2), the construction in Section 9 of a chain of length $\omega^m$ from a residue parameter, and the negative answer for prolongation spaces in Section 11. For affine varieties, we derive Theorem A, the first assertion of Theorem B, and the weak catenary conjecture \cite[Conjecture 5.2]{FLS} in Lean 4 from one input taken as a hypothesis: the residue parameter given by Sections 3--8. Theorem C remains outside this formalization. The proofs were checked with \texttt{lake comparator} using \texttt{nanoda} 0.4.32. Lean source: \url{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1/lean}}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Chains through a prescribed subvariety}
+
+\begin{itemize}
+\tightlist
+\item
+  We construct the chains in Kolchin's problem through every point, with the full ordinal length for the given number of derivations.
+\item
+  We prove a closedness test on sets of differential dimension zero and apply it to complete differential varieties.
+\item
+  We prove openness for finite dominant maps to normal varieties in the differential topology and distinguish the corresponding question on arc spaces.
+\end{itemize}
+
+We work in the geometric setting of \cite[{\S{}\S{}2, 5}]{FLS}, in a universal differentially closed field \(\mathcal U\) of characteristic zero with a fixed set \(\Delta\) of \(m\geq 1\) commuting derivations. All finite tuples of parameters and all countable fields of definition used below are small. A variety means a Kolchin closed set, locally in affine charts. Irreducibility is geometric, over \(\mathcal U\). Dimension means differential transcendence degree. In particular, dimension zero allows arbitrary differential type below \(m\). Write \(\mathbb N=\{0,1,\ldots\}\).
+
+\begin{stmt}{Theorem A}
+Let \(W\subset V\) be irreducible closed differential subvarieties of dimensions \(e<d\). There are irreducible differential varieties \(V_\alpha\) for \(0\leq\alpha\leq\omega^m\cdot(d-e)\) with \(V_0=W\), final member \(V\), and \(V_\alpha\subsetneq V_\beta\) whenever \(\alpha<\beta\).
+\end{stmt}
+
+Length counts inclusions in the ordinal convention of \cite[{Remark 1.5(1)}]{P} (p.~4 of the author text, immediately before Remark 1.5), consistent with \cite[{Problem 5.1}]{FLS}. There is no requirement of density of the union at a limit. For \(d>0\) the case \(W\) a point answers that problem. The problem of starting at the given point is posed only for positive dimension. In dimension zero the sole member of the length-zero chain is \(V\), containing the given point.
+
+\begin{stmt}{Theorem B}
+A constructible set in the Kolchin topology is closed if and only if its trace on each closed differential subvariety of dimension zero is closed there. Consequently, a projective differential variety is complete if and only if the second projection from its product with every zero-dimensional quasiprojective differential variety is closed.
+\end{stmt}
+
+\begin{stmt}{Theorem C}
+A finite dominant morphism of irreducible affine algebraic varieties over \(\mathcal U\), with normal target, is open for the Kolchin topology.
+\end{stmt}
+
+The last two assertions address \cite[{Conjectures 5.2--5.3 and Question 5.13}]{FLS}. For the ordinary catenary problem, Rosenfeld \cite{Ro} treated the generic case (including chains starting from subvarieties of arbitrary differential transcendence degree), Johnson \cite{Jo} established chains of length \(\omega d\) and long gap chains at nonsingular points (see also Kolchin \cite{Ko}), and Pong \cite[{Theorems 2.8 and 3.2}]{P} solved the problem for algebraic varieties using resolution of singularities. Our proof works inside arbitrary differential varieties for every \(m\geq 1\). We use an open set of the generic point to construct deformations, even when the entire prescribed subvariety lies outside that open set.
+
+The starting idea of studying inclusions by valued specializations goes back to work of Blum, Morrison \cite{Mo} and Cohn \cite{Co} (see \cite[{\S{}1.3}]{FFH}). In particular Fang, Freitag and Harrison-Trainor \cite[{Lemmas 6.1--6.2}]{FFH}, in work on the distinct decision problem of Ritt for one derivation, construct local specializations with a possibly intermediate residue prime. Their argument motivated our approach. We give a direct construction for several derivations. The new problem for chains is to make a rational function of the generic point have a residue independent of the specialization. The growth argument in \S{}\S{}5--7 achieves this without a lifting theorem for systems of partial differential equations. Only Theorem C uses an external result on valued differential fields, for a single derivation at a time.
+
+\section{Differential primes and changes of field}
+
+Write \(K\{X\}\) for the polynomial ring over a differential field \(K\) on the symbols \(\partial^I X_j\) with \(I\in\mathbb N^m\). We use \(\partial^I=\prod_i\partial_i^{I_i}\) and \(|I|=\sum_i I_i\). The derivatives act by the index shifts and on coefficients. By jets we mean these derivatives, including order zero. A tuple is differentially independent if its jets are algebraically independent. Write \(K\langle a\rangle\) for the field generated by all jets of \(a\) over \(K\).
+
+We use the usual quantifier elimination for differentially closed fields of characteristic zero with \(m\) derivations, as in \cite[{proof of Proposition 3.10}]{FLS} (originally axiomatized in characteristic zero by McGrail \cite{Mc}). Here is a reminder of the deduction from the model companion \cite[{Corollary 4.6}]{Pi}. Differential fields in characteristic zero amalgamate over differential subfields. On their tensor product give the derivations the product rule. Any minimal prime is differential, since after localization at the prime the nilradical is differential. Indeed for \(x^n=0\), differentiation \(n\) times by one derivation gives \(n!(\partial_i x)^n\) modulo \((x)\). The fraction field of the quotient gives an amalgam. A common differential subring of two fields determines a common differential subfield by the quotient rule. Thus two tuples with the same quantifier-free type in models induce isomorphic differential subfields, and an amalgam embeds in a differentially closed field. Model completeness makes their full types equal, giving elimination by compactness. In particular images by projections of constructible sets are constructible. The same argument shows that finite systems of differential equations and inequations solvable in an extension of a differentially closed field already have solutions in the field.
+
+We record a few algebraic details to specify exactly how primes and parameters will be used. The dimension of a prime \(P\) is the size of a differential transcendence basis in \(\operatorname{Frac}(K\{X\}/P)\). We may take a maximal independent subset of the coordinates. Here and below one can see the dimension rules directly by counting jets. If a single element \(c\) satisfies a nontrivial differential relation over \(K\langle u\rangle\), choose one of least leader and then least degree in that leader, ordering jets by total order and breaking ties lexicographically. After clearing denominators its initial and separant (leading coefficient and formal derivative in the leader) are nonzero at the point. The leader \(\partial^I c\) is algebraic over the earlier jets and the coefficient field. Each proper derivative of it is rational in earlier jets and coefficient derivatives, by differentiating the equation. Outside \(I+\mathbb N^m\) there are only \(O((t+1)^{m-1})\) jets through order \(t\), by counting the indices having some coordinate less than \(I_i\). Derivatives of coefficients require the jets of \(u\) through at most \(t+C\) for a fixed \(C\).
+
+Consequently a tuple generated differentially algebraically over \(r\) independent elements has, for any fixed finite list of its elements, jet transcendence degree at most
+\[
+ r\binom{t+m}{m}+O((t+1)^{m-1}).
+\]
+This argument iterates through finite towers, as the shifts in \(t\) are bounded. It proves equality of basis sizes, the addition rule in towers by concatenating bases and the possibility of extending an independent coordinate subset by other coordinates. In particular, if a smaller variety has \(r\) independent coordinates then so does the larger one, and a maximal independent subtuple has the asserted size. Indeed the other coordinates satisfy such relations over it, and the jet bound excludes a larger independent set anywhere in the generated field. In a tower the union of a basis below with an independent basis above is independent by the definition in terms of jets. Relations for the algebraic differential extensions use only finitely many coefficients at a time, so the same bound proves maximality.
+
+For clarity, one can obtain the finiteness statements used below by the following basis argument. In any quotient differential ring over a field of characteristic zero, the radical of a differential ideal is differential by the nilpotence argument above. Radical differential ideals are intersections of differential primes, by taking minimal primes. Order jet variables by order, index lexicographically and variable label, an order preserved under differentiation. A nonconstant polynomial has rank given by its largest jet and the degree in that jet. Call a polynomial reduced with respect to another if it contains no proper derivative of the other's leader and has smaller degree in that leader.
+
+In a nonzero proper differential ideal choose a nonzero element of least rank, then a nonzero element of least rank reduced with respect to the chosen ones, continuing while possible. The leaders strictly increase and successive leaders of one variable cannot lie in the upward cones of earlier ones. This process stops, since any infinite sequence in \(\mathbb N^m\) has a coordinatewise nondecreasing subsequence, by successive extraction. At termination no nonzero element of the ideal is reduced with respect to the whole list \(C\). Pseudo-division by the list and its derivatives gives for each element \(a\) of the ideal
+\[
+ H^j a\in[C],
+\]
+where \(H\) is the product of the initials and separants and brackets denote differential generation. Indeed, eliminate offending jets in decreasing order. A proper derivative of a leader occurs linearly in the corresponding differentiated equation with the original separant as coefficient, and all other jets there are smaller. At a leader itself use polynomial pseudo-division by its equation. This gives a reduced remainder in the ideal, necessarily zero. Every initial and separant is nonzero and reduced with respect to the list, including the earlier members by construction.
+
+If some radical differential ideal is not finitely generated as a radical differential ideal, choose a maximal such ideal by unions of chains. It is prime. In fact if \(ab\) lies in it with neither factor in it, adjoining \(a\) or \(b\) and taking radical differential closures gives two finitely generated larger ideals whose intersection is the original one. This intersection is generated in the radical differential sense by the finite pairwise products of generators, by testing against differential primes. For the resulting prime \(P\) the product \(H\) above is outside \(P\). Adjoining \(H\) gives a larger ideal generated in the same sense by \(H\) and a finite subset of \(P\), since taking radical differential closure commutes with directed unions. That finite subset and \(C\) generate \(P\) in the radical differential sense, by testing primes containing \(H\) and using pseudo-division at the remaining primes. This contradiction proves the ascending chain condition.
+
+Thus over \(\mathcal U\) closed sets have finite descriptions, their irreducible components correspond to differential primes, and any prime determines an irreducible closed set with precisely that vanishing ideal. For the last assertion use the fraction field point, finite radical differential generation and existential closedness to avoid any given polynomial outside the prime. A constructible condition at a prime is evaluated at its fraction field point. Equivalently one uses a finite Boolean combination of zero tests in the prime. If it holds, it holds on a dense open of the corresponding irreducible set.
+
+\textbf{Fields of definition.} For finitely many primes over \(\mathcal U\) choose a countable algebraically closed differential subfield \(K\) over which they are defined as ordinary ideals. This is possible since a polynomial ring in countably many jets has a countable monomial basis as a vector space. Take coefficients of countable generating sets and close under the field operations, derivations and algebraic closure. The ideals are extended from their contractions, as is seen by including those generators. We can include finitely many additional specified conditions. Independence of any list of coordinates is unchanged under this descent, by linear independence of the relevant jet monomials. The field \(\mathcal U\) contains tuples differentially independent over \(K\) of any prescribed finite size by universality. In this use of descent, the contraction of a prime need not encode every point over a larger field. It is extension back to the original prime that we require.
+
+\section{A real valuation from a local differential ring}
+
+We call a valuation contractive if \(v(\partial_i a)\geq v(a)\) for every \(i\). We use additive notation with \(v(0)=+\infty\). A semivaluation on a ring may have nonzero elements of infinite value.
+
+\begin{stmt}{Lemma 3.1}
+Let \((A,\mathfrak m)\) be a local differential domain containing \(\mathbb Q\) with differential maximal ideal. Given \(0\ne h\in\mathfrak m\), there is a contractive real semivaluation \(w\) on \(A\) with values in \([0,\infty]\) and \(w(h)=1\). In particular its support and its center are differential primes with
+\[
+ \{w=\infty\}\ \subsetneq\ \{w>0\}\ \subseteq\ \mathfrak m .
+\]
+\end{stmt}
+
+\begin{proof}
+Take an ordinary valuation \(u\) of the fraction field dominating \(A\). Recall the short existence proof. A maximal local overring dominating \(A\) exists by unions of chains. If it is \(B\) with maximal ideal \(\mathfrak n\) and \(x\) is outside it, then \(\mathfrak n B[x]=B[x]\) by maximality and localization. Writing \(1\) as a polynomial in \(x\) with coefficients in \(\mathfrak n\) shows that \(x^{-1}\) satisfies a monic equation over \(B\), since the constant term after subtracting \(1\) is a unit. Lying over and maximality give \(x^{-1}\in B\), as desired.
+
+For \(M\geq 1\) let \(\lambda\) be the least of the \(u(\partial^I h)\) for \(|I|\le M\). It is finite and strictly positive, since the list contains \(h\) and \(\mathfrak m\) is differential. On \(A\) put
+\[
+ b(a)=M\sup\{r\in\mathbb Q_{\ge0}:r\lambda\le u(a)\}.
+\]
+The comparison is made by clearing the denominator. This collapses values larger than every integer multiple of \(\lambda\) to infinity. The function \(b\) is additive on products by rational approximation to each cut from below and above when both are finite, and by nonnegativity if either is infinite. It satisfies the valuation inequality for sums by monotonicity, and all nonzero rational numbers have value zero.
+
+Set
+\[
+ v_M(a)=\min_{I\in\mathbb N^m}\{b(\partial^I a)+|I|\}.
+\]
+As \(b(I!)=0\), the factorials have no effect. This is the Gauss semivaluation with weight one per variable on the Taylor homomorphism \(a\mapsto\sum_I\partial^I a\,Z^I/I!\). The displayed minimum, if finite, is attained at finitely many indices. For two inputs of finite value, take the lexicographically least minimizing indices \(I,J\). In the coefficient at \(I+J\) only their product can attain the sum of the minima. Indeed any different minimizing first index is lexicographically larger and would force a smaller second index. Hence cancellation cannot raise the value of this coefficient. The product has exactly the sum of the values. If one value is infinite, every coefficient of the product has infinite value. Addition satisfies the valuation inequality termwise.
+
+Shifting an index gives \(v_M(\partial_i a)\ge v_M(a)-1\). By the choice of \(\lambda\),
+\[
+ M\le v_M(h)\le 2M .
+\]
+For the lower bound use \(b\ge M\) on the indicated jets of \(h\) and the index weight alone on later ones. For the upper bound use an index realizing \(\lambda\). Take a cluster limit of \(v_M/v_M(h)\) in the compact product \([0,\infty]^A\) along \(M\) tending to infinity. Extended addition on the nonnegative interval and the minimum are continuous, so multiplicativity and the triangle inequality survive. The differentiation loss tends to zero and the value on \(h\) is exactly one. Units have value zero, proving the center assertion.
+\end{proof}
+
+On quotienting by the support, \(w\) induces a valuation, extended to fractions by subtraction. Contractivity follows there by the quotient rule. The residue map on its valuation ring is differential. In particular for differential primes \(P\subsetneq Q\) of \(K\{X\}\) and \(h\in Q\setminus P\), apply the lemma to \((K\{X\}/P)_{Q/P}\). The images \(a\) of the coordinates and \(b\) of their residues have relation ideals
+\[
+ P\subseteq P_a\subsetneq P_b\subseteq Q,\qquad h(a)\ne0,\quad h(b)=0. \tag{1}
+\]
+Here and later \(K\) has trivial valuation. Any polynomial outside \(Q\) is a unit in the local ring, so stays nonzero at \(b\). We allow both intermediate ideals in (1). Keeping \(P_b\subseteq Q\) ensures containment of the prescribed subvariety, even if \(P_b\) is smaller than \(Q\).
+
+\section{Derivations with a free input}
+
+Let \(A=K\{X\}/P\) be a differential domain, \(F\) its fraction field, and \(x\) its coordinate tuple. A variation \(E_u\) is a \(K\)-derivation from \(F\) to \(F\{u\}\) commuting with \(\Delta\), with values homogeneous linear in the jets of the differential indeterminate \(u\). We allow zero values. On adjoining further inputs each variation kills all inputs and their jets. Commutation with \(\Delta\) imposes no commutation between two variations.
+
+\begin{stmt}{Lemma 4.1}
+For any coordinate differential basis \(x_1,\ldots,x_d\), after renumbering, and any \(i\le d\), there is such a variation mapping \(A\) into \(A\{u\}\), killing \(x_j\) for \(j\le d\), \(j\ne i\), with \(E_u x_i\ne0\).
+\end{stmt}
+
+\begin{proof}
+Let \(\mathcal D=F[\partial_1,\ldots,\partial_m]\) denote the ring of formal linear differential operators, with coefficients on the left and multiplication given by composition using the product rule. It has no zero divisors by highest symbols. Any two nonzero operators have a nonzero common left multiple. Indeed the left multiples by operators of order at most \(n\) of each have dimension \(\binom{n+m}{m}\) over \(F\) and both spaces lie in order at most \(n+C\) for fixed \(C\). They intersect nontrivially for large \(n\). The formal adjoint, reversing products and negating derivations, gives the right multiple assertion.
+
+In the ordinary module of K\"ahler differentials \(\Omega_{F/K}\) the commuting operators act by \(\partial_j(db)=d(\partial_j b)\) and the product rule. The \(dx_j\) for \(j\le d\) are independent over \(\mathcal D\), by algebraic independence of their jets and characteristic zero. For each remaining coordinate we have
+\[
+ L_k dx_k=\sum_{j\le d} A_{kj}dx_j,\qquad L_k\ne 0,
+\]
+by differentiating a minimal differential relation over the basis field as in \S{}2. Choose \(B\ne0\) and \(B_k\) with \(L_k B_k=A_{ki} B\) simultaneously. For each nonzero \(A_{ki}\) use a common right multiple of \(L_k,A_{ki}\), then take a common right multiple of the resulting choices for \(B\). Use \(B_k=0\) when \(A_{ki}=0\).
+
+Send \(dx_i\) to \(B\), the other basis differentials to zero and \(dx_k\) to \(B_k\). This defines a \(\mathcal D\)-linear map into \(\mathcal D\). For any relation multiply it on the left by one common nonzero operator making each coefficient at \(dx_k\) a left multiple of \(L_k\). The reduced relation among the basis differentials is trivial, and cancellation in \(\mathcal D\) gives the original relation on the proposed images. The \(dx_j\) for all coordinates generate over \(\mathcal D\), by the quotient rule. Evaluation on \(u\) now gives the required derivation except for integrality. Precompose each output operator on the right with multiplication by \(c^N\), where \(0\ne c\in A\) clears the coefficient denominators of \(B\) and all \(B_k\) and \(N\) exceeds all coordinate operator orders. Each derivative of \(c^N\) of order \(l<N\) is divisible in \(A\) by \(c^{N-l}\), hence by \(c\). This proves integrality while preserving the nonzero operator.
+\end{proof}
+
+For a variation integral on \(A\), its extension to \(A\{u\}\) kills \(u\) and commutes with the derivations. We have a differential homomorphism
+\[
+ a\longmapsto\sum_{n\ge0}\frac{E_u^n a}{n!}\,T^n,\qquad \partial_j T=0, \tag{2}
+\]
+by the repeated product rule. This is defined on the coordinate ring before evaluation at any point, including a singular one. If the evaluation is generic the constant coefficient is injective, and the map extends to \(F\) in the fraction field of the image ring.
+
+\begin{stmt}{Lemma 4.2}
+Suppose \(P\subsetneq Q\) are differential primes and there is no differential prime \(P'\) with \(P\subsetneq P'\subsetneq Q\) of the same dimension \(d\) as \(P\). Then \(F\) has a contractive real valuation, trivial on \(K\), with all coordinates integral and residue relation ideal \(R\) satisfying \(P\subsetneq R\subseteq Q\).
+\end{stmt}
+
+\begin{proof}
+For \(d=0\) the prime \(P_a\) in (1) already equals \(P\) by the hypothesis. For \(d>0\) take one variation as in Lemma 4.1 for each basis coordinate, with separate inputs. Form their sum \(E\) and use (2). In (1) take \(h\) to be a member of \(Q\setminus P\) multiplied by one nonzero coefficient on each of the \(d\) diagonal operators, lifting the product to the polynomial ring. At \(a\) all chosen coefficients are nonzero. Extend the valuation on \(K\langle a\rangle\) by Gauss value zero on all input jets and weight one on \(T\). The coefficients after evaluating (2) at \(a\) are integral, so series have at most finitely many terms below any fixed bound. The least minimizing index proves multiplicativity as in Lemma 3.1. The valuation is contractive by the product rule on jets and termwise differentiation. Residues of the deformed coordinates remain \(b\).
+
+The \(d\) basis coordinates after deformation are differentially independent. Their first-order changes are nonzero linear operators in separate inputs. The jets of the output of each such operator are algebraically independent over \(K\langle a\rangle\), since every nontrivial linear combination would compose a nonzero operator on the left with this one, giving a nonzero operator. Independence of linear forms implies algebraic independence by a linear change on each finite set. Translate any putative nonzero polynomial in finitely many basis jets by their constant values and take its least nonzero homogeneous part. Substitution of the first-order changes makes its coefficient at that order of \(T\) nonzero. Hence the kernel of the deformation has dimension \(d\), lies between \(P\) and \(Q\) by reduction and therefore equals \(P\). Restrict the valuation to its fraction field. The element \(h\) proves strictness at the residue.
+\end{proof}
+
+\section{Iterating with fresh inputs}
+
+Let \(F=K\langle x\rangle\) be as above with a real contractive valuation \(v\) trivial on \(K\) and nonnegative on \(A=K\{x\}\). Let \(E_u\) be integral on \(A\). Take distinct differential indeterminates \(u_1,u_2,\ldots\) over \(F\). Give each jet of each input the same real weight \(r\) and take the Gauss valuation, still denoted by \(v\), on polynomials in the input jets. Thus a monomial of degree \(l\) with coefficient \(a\) has value \(v(a)+lr\). Multiplicativity follows by a monomial order on the finitely many variables involved. The valuation is contractive since differentiation preserves total input degree and the coefficients have contractive derivations. A renaming of distinct inputs preserves values. All references to a fresh input mean one outside the finite list in use.
+
+For \(f\in F\) set
+\[
+ h_0=f,\qquad h_j=E_{u_j}\cdots E_{u_1} f,\qquad w_j(f)=v(h_j).
+\]
+The \(h_j\) are multilinear in the \(j\) groups of input jets. Every occurrence of \(E\) in this definition uses a fresh input. Substituting one common input gives the coefficients in (2) before division by \(j!\), with possible increase in Gauss value.
+
+\begin{stmt}[growth]{Theorem 5.1}
+Let \(v\) be a contractive real valuation on \(F=K\langle x\rangle\), trivial on \(K\) and nonnegative on \(A=K\{x\}\), let \(E_u\) be integral on \(A\), and give all fresh input jets a common real weight \(r\in\mathbb R\) (which may be negative). Suppose
+\[
+ v(E_u f)>v(f)\qquad (0\ne f\in F). \tag{3}
+\]
+There exist \(\epsilon>0\) and \(C\) such that \(w_n(x_i)\ge \epsilon n-C\) for every coordinate and all \(n\).
+
+We prove the theorem in this section and the next two. For a polynomial \(a\) in old inputs over \(F\), applying one fresh variation acts on its coefficients. Thus (3) holds also for every nonzero such polynomial. Values increase strictly until they become infinite and then remain infinite. In particular, for fixed \(a\) the gain for any positive number of successive fresh variations is bounded below by the gain for the first one.
+\end{stmt}
+
+\textbf{A linear term.} Suppose \(H\) is a nonzero polynomial linear homogeneous in the jets of a fresh final input \(z\), with coefficients polynomial in other inputs. For a nonzero linear differential operator \(L=\sum_I a_I\partial^I\) with coefficients in the polynomial ring on the other inputs over \(F\), one has
+\[
+ v(LH)=\min_I v(a_I)+v(H). \tag{4}
+\]
+To check this, write \(H=\sum_J b_J\partial^J z\). Among the \(a_I\) of least value choose the largest \(I\) in graded lexicographic order, and similarly \(J\) for the \(b_J\). The product \(a_I b_J\) contributes to the coefficient at \(I+J\). Only least-value pairs can achieve this minimum, by contractivity. Within these pairs the chosen indices have largest possible sum, uniquely, and a derivative falling on a coefficient decreases the jet index from that sum. Thus no cancellation can remove the minimum. Adding the weight \(r\) of the final input gives (4). This argument allows the coefficients to involve all earlier inputs.
+
+\textbf{A relation.} For a fixed \(f\) take \(l\) sufficiently large that \(h_0,\ldots,h_l\) are differentially dependent over \(K\langle u_1,\ldots,u_l\rangle\). This holds for \(l\ge d\) by the differential dimension of \(F\) and independence of the inputs. Clearing denominators gives a nonzero polynomial \(B\) with coefficients in \(K\{u_1,\ldots,u_l\}\) in finitely many variables \(Z_{j,I}\) representing \(\partial^I h_j\), \(0\le j\le l\), such that \(B(h)=0\). Choose it of minimum total degree in the \(Z\) so some first partial is nonzero at \(h\), by characteristic zero. Write \(q\) for the degree, which is positive. Formal partial derivatives below refer to these algebraic variables. A function of \(h\) includes the indicated jets.
+
+\textbf{Iterated product rule.} We describe the expansion also for any partial derivative \(B_*\) of \(B\), including \(B\) itself. Use \(n\ge1\) additional inputs with indices \(l+1,\ldots,l+n\). For a subset \(J\) of these indices, \(E_J\) means the composition in increasing order of application, the empty composition being the identity. Write \(D\) for the entire index set here. Label blocks by variables \(\nu=(j,I)\) and put \(z_\nu=\partial^I h_j\). Then
+\[
+ E_D B_*(h)=
+ \sum_{\pi}\ \sum_{\nu:\pi\to\{\mathrm{variables}\}}
+ B_{*,\nu(\pi)}(h)\prod_{J\in\pi} E_J z_{\nu(J)}. \tag{5}
+\]
+The first sum runs over unordered set partitions of \(D\). The subscript after the comma means one partial for each assigned variable, with repetitions. Indeed the next derivation either hits the polynomial derivative and starts a singleton or joins an existing block at its end. The derivations kill the original coefficients. The ordering inside each block is essential, and no commutation of variations has been used.
+
+Call a block large when it has size at least \(n/q\). Every contributing partition has a large block since it has at most \(q\) blocks. By inclusion-exclusion (5) equals the sum, over nonempty unordered collections \(\mathcal J\) of disjoint large blocks and all assignments of labels to them, of
+\[
+ (-1)^{|\mathcal J|+1}
+ E_{D\setminus\bigcup\mathcal J}\big(B_{*,\nu(\mathcal J)}(h)\big)
+ \prod_{J\in\mathcal J} E_J z_{\nu(J)}. \tag{6}
+\]
+For fixed marked blocks the unmarked part is the unrestricted product rule on the complement, giving exactly the indicated derivative. A partition with \(p\) large blocks has total weight \(\sum_{a=1}^p(-1)^{a+1}\binom pa=1\). In particular, all derivatives falling on the coefficient of a marked product are retained, with their cancellations.
+
+For example with two marked indices in the same block, the two variations act on the same jet, in their original order, while any indices in other blocks act independently. Even interleaving the positions of a marked block with the complement does not change the subsequence applied to either factor.
+
+For \(|J|=k\) and \(\nu=(j,I)\) we have
+\[
+ v(E_J z_\nu)\ge w_{k+j}(f)
+\]
+by commutation with \(\Delta\) and renaming. With just one marked block equal to \(D\), collect the terms for each fixed \(j\) before taking values. If \(s_j\) is the least value of the corresponding first partials of \(B_*\) at \(h\), their sum has value exactly
+\[
+ s_j+w_{n+j}(f). \tag{7}
+\]
+This follows from (4), with final input \(u_{l+n}\) and coefficients involving only the first \(l\) inputs. The formula also holds with infinity for an absent group or zero input polynomial.
+
+\section{Strict growth is unbounded}
+
+Assume (3). Suppose for some \(f\) that \(w_n(f)\) stays bounded. All terms are then finite and increase strictly to a real number \(L\). Use the relation \(B\) of \S{}5. For each iterated partial \(B_\sigma\) of order \(a\) with \(1\le a\le q\) consider the number
+\[
+ v(B_\sigma(h))+aL.
+\]
+Choose a minimum and, among the minimizers, one of largest order \(a\). The minimum is finite. Delete one differentiation from this partial, obtaining \(B_*\). Write \(s_j\) as in (7), \(s=\min_j s_j\), and \(j_0\) for the smallest \(j\) with \(s_j=s\). By construction
+\[
+\begin{aligned}
+ v(B_*(h))&\ge s+L,\\
+ v(B_{*,\sigma}(h))+bL&>s+L\qquad (|\sigma|=b\ge2).
+\end{aligned} \tag{8}
+\]
+For the first inequality when \(a=1\) use \(B(h)=0\). In the second, equality would give a minimizer of order greater than \(a\).
+
+Apply (6) to \(B_*\). The left side has value at least \(s+L\) by (3). We compare the right side for large \(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  For one marked block equal to \(D\), the group at \(j_0\) has value \(s+w_{n+j_0}(f)<s+L\). All other groups have strictly larger value for large \(n\). For tied \(s_j\) this follows from strict increase and \(j>j_0\). The remaining finite \(s_j\) have a fixed positive gap.
+\item
+  With one proper marked block the derivative on its coefficient gives a fixed positive gain above \(s\) whenever the term is nonzero. Indeed the list of possible first partials is finite and the complement is nonempty. The block has size at least \(n/q\), so its lower bound tends uniformly to \(L\). These terms eventually have value greater than \(s+L\).
+\item
+  With \(b\ge2\) marked blocks use (8). The coefficient does not lose value under any fresh derivations. Each block contributes at least \(w_{\lceil n/q\rceil}(f)\), tending to \(L\). Only the finite list of possible partials matters for the strict margins.
+\end{itemize}
+
+Thus the single group at \(j_0\) has uniquely least value and contradicts the left side. We have proved \(w_n(f)\to+\infty\) for every \(f\in F\), including eventual vanishing.
+
+\section{A uniform linear lower bound}
+
+We now pass from unbounded growth to a common linear estimate for the finite tuple \(x\). The integrality of the variation on the coordinate ring is useful here. For each nonzero \(f=x_i\) fix a relation \(B\) as in \S{}5. For each such relation put \(s_j,s,j_0\) as in \S{}6, this time using \(B_*=B\). The chosen first partials are not all zero. If every coordinate vanishes the conclusion is immediate. Use \(l_*\) and \(q_*\) for upper bounds on all \(l\) and \(q\).
+
+All evaluated partials of positive order of these polynomials are fixed differential polynomials in \(x\) and the old inputs, with coefficients in \(K\). Indeed the initial iterates \(h_j\) are in the polynomial rings on the inputs over \(A\). Discard zero coefficients after evaluation, since all further derivatives of them are zero. Let \(\mathcal A\) be the resulting finite list of nonzero evaluated partials.
+
+We detail the estimates for an induction, to avoid assuming linear growth for coefficients of the very relations being used to prove it. We aim for
+\[
+ w_k(x_i)\ge C+\epsilon k\qquad(k\ge M) . \tag{9}
+\]
+Here \(C>0\) will be large, \(M\) larger still and \(0<\epsilon\le1/M\). Suppose provisionally that (9) holds through index \(N-1\) for all the coordinates.
+
+For \(a\in\mathcal A\), expand a fixed expression for \(a\) into monomials in old inputs and coordinate jets. The old inputs are killed by fresh variations. Let \(D_0\ge1\) bound the number of coordinate factors per monomial. For \(D_0 M\le k<N\) the ordinary repeated product rule puts at least \(M\) variations on one factor of every surviving product. A coordinate factor receiving \(t\) variations contributes value at least \(w_t(x_i)\) even when the factor is a jet, since \(\Delta\) is contractive. For \(t<M\) use the lower bound \(\epsilon t-1\) from integrality of \(x_i\), (3) and \(\epsilon M\le1\). For \(t\ge M\) use (9). Thus for any set \(J\) of \(k\) fresh indices,
+\[
+ v(E_J a)\ge C+\epsilon k-C_0\qquad (D_0M\le k<N), \tag{10}
+\]
+where \(C_0\) is independent of \(C,M,\epsilon,N\). One may take \(D_0\) plus a bound for the absolute weights of the old input monomials. This absorbs any negative weight on the old inputs and counts every fresh input exactly once.
+
+Choose \(C\) so large that \(C-C_0>v(a)+l_*+1\) for all \(a\in\mathcal A\) and
+\[
+ bC+v(a)> C+s+l_*+1
+\]
+for all \(2\le b\le q_*\) and all \(a,s\) under consideration. By \S{}6 choose \(M\) with \(w_k(x_i)\ge C+1\) for \(k\ge M\). Choose an integer \(N_0\) so large that for \(N>N_0\), \(n=N-j_0\) is positive for every selected relation and \(n/q>M+l_*+1\). Thus \(n+j\ge M\) for each full block, and with two or more large blocks each \(k_i+j_i\le n-n/q+l_*<N\). Now choose \(\epsilon>0\) with \(\epsilon M\le1\), \(\epsilon N_0\le1\), and small enough for the following two requirements.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each positive finite gap \(s_j-s\) require \(\epsilon(l_*+1)<s_j-s\).
+\item
+  For every \(a\in\mathcal A\) require \(\epsilon(D_0M+l_*+1)\) less than the gain for its first fresh variation. Infinite gain imposes no constraint.
+\end{enumerate}
+
+These choices are possible by (3). Together with (10) they give, assuming (9) through \(N-1\),
+\[
+ v(E_J a)>v(a)+\epsilon(k+l_*)\qquad (1\le k=|J|<N). \tag{11}
+\]
+
+If there is a failure of (9), let \(N\) be the first failing index for any coordinate. Then \(N>N_0\). Fix a failing \(f=x_i\). In (6) use \(B\) for this coordinate and \(n=N-j_0\). The left side is zero. The full block at \(j_0\) has value
+\[
+ s+w_N(f)<s+C+\epsilon N.
+\]
+For \(j>j_0\) the other full blocks have strictly larger value by strict increase up to infinity. For \(j<j_0\) use (9) at \(n+j<N\) and the first gap requirement.
+
+For one proper marked block of size \(k\), if \(k+j\ge N\) then \(w_{k+j}(f)\ge w_N(f)\) and the fresh derivative on its coefficient gives strict gain. Otherwise use (9) on \(k+j\) and (11) on the complementary \(n-k\) inputs. The value is strictly greater than
+\[
+ s+C+\epsilon(k+j+n-k+l_*)\ge s+C+\epsilon N.
+\]
+Finally for \(b\ge2\) large marked blocks of sizes \(k_i\) we have \(M\le k_i+j_i<N\), since each omits at least one other large block. Apply (9) to all of them and (11) to the coefficient \(a\) if there are remaining inputs. The value is at least
+\[
+ bC+v(a)+\epsilon n>s+C+\epsilon N.
+\]
+Again the full group at \(j_0\) has uniquely least finite value, an impossibility. This proves (9). Decreasing the additive lower bound to cover the finitely many earlier terms proves Theorem 5.1. \qed
+
+\section{Producing a new residue parameter}
+
+\begin{stmt}{Proposition 8.1}
+Let \(x\) be the generic coordinate tuple of \(A=K\{X\}/P\) with fraction field \(F\). Suppose a contractive real valuation \(v\), trivial on \(K\), is nonnegative on \(A\), and the residue tuple \(b\) has differential dimension \(r_0<d=\dim P\) over \(K\). There is a contractive real valuation of \(F\), still trivial on \(K\) and nonnegative on \(A\), with the same relation ideal of the residue tuple, and a \(g\in F\) integral for this valuation whose residue is differentially transcendental over the field generated by that tuple and \(K\).
+\end{stmt}
+
+The comparison concerns the kernel on \(A\) of reduction. The values on arbitrary elements of \(F\) are allowed to change.
+
+\begin{proof}
+Choose \(r_0\) coordinates independent on reduction and complete them to a basis of \(x\). Take the variation of Lemma 4.1 for another basis coordinate. It fixes the selected \(r_0\) coordinates and is nonzero. Temporarily give the jets of \(u\) value zero, and write \(v_0\) for this Gauss extension. Define
+\[
+ s=\inf_{0\ne f\in A}\big(v_0(E_u f)-v(f)\big).
+\]
+At least one term is finite. By the quotient rule the same infimum is obtained on \(F\). If finite and unattained on \(A\), every nonzero fraction still has strict inequality with \(s\), by using its numerator and denominator separately.
+
+Use the injective homomorphism (2) with this one input. Denote it by \(\Phi\). We will give \(T\) a real weight \(\tau\), allowing negative weights. For a series \(\sum a_nT^n\) with \(a_n\in F\{u\}\) we consider the weights \(v_0(a_n)+n\tau\). We claim that a choice is possible with the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(\Phi(f)\) for \(0\ne f\in A\) has a finite attained minimum.
+\item
+  The resulting valuation on \(A\) is nonnegative and its positive ideal is precisely the original positive ideal.
+\item
+  For some \(0\ne f\in A\) the constant term and a positive power of \(T\) both have minimum weight in \(\Phi(f)\).
+\end{enumerate}
+
+When \(s\) is finite and attained, put \(\tau=-s\). At that weight a fresh variation never decreases value on \(F\) or on input polynomials, by the coefficient argument in \S{}5. Identifying the inputs cannot decrease the value, since every monomial in the \(n\)-th iterate has total input degree \(n\). Thus all terms have weight at least \(v(f)\), attained at degree zero and, for an element attaining \(s\), also at degree one. More explicitly, assigning input weight \(\tau\) to each fresh group and then identifying them gives
+\[
+ v_0(E_u^n a/n!)+n\tau\ge w_n(a)
+\]
+for \(a\in A\), where the right side uses \S{}5 with \(r=\tau\). Factorials are units.
+
+When \(s=-\infty\) start at \(\tau_0=1\). For \(f\in A\) all coefficients of \(\Phi(f)\) are integral by Lemma 4.1. The weights tend to infinity. The images of the coordinates are integral with all positive degree terms of strictly positive weight. There exists \(f\ne0\) for which the first degree term has weight less than \(v(f)\).
+
+In the remaining case start with \(\tau_1=-s\). Now (3) holds at input weight \(r=\tau_1\). By Theorem 5.1 the positive degree terms of every nonzero coordinate series have weights tending to infinity at least linearly, and each such term has weight strictly above \(v(x_i)\). Decrease the weight of \(T\) slightly to \(\tau_0\) so that on the finitely many coordinates the weights still tend to infinity and all positive degree terms still have positive weight. Indeed write \(\tau_0=\tau_1-\delta\). For a common bound \(\epsilon n-C\) from Theorem 5.1 with \(C>0\), take \(0<\delta\le\epsilon/2\) and then shrink \(\delta\) for the finitely many strict inequalities with \(1\le n\le 2(C+1)/\epsilon\). Zero coordinates remain zero. Termwise differentiation is contractive. Hence for each \(f\in A\), at \(\tau_0\) the weights of its series tend to infinity and the positive degree terms have strictly positive weight. This follows by writing \(f\) as a finite polynomial in coordinate jets, since sums and products preserve convergence of the weights to infinity. By the infimum property the first degree term of some \(\Phi(f)\) has weight below \(v(f)\).
+
+In the last two cases increase the weight from \(\tau_0\) to
+\[
+ \tau=\max_{n\ge1}\frac{v(f)-v_0(E_u^n f/n!)}{n}.
+\]
+The first term makes the supremum greater than \(\tau_0\). Only finitely many indices can exceed \(\tau_0\) by convergence there. This gives the required tie. Integral coordinates and positivity of their higher terms persist. For every \(a\in A\), the constant coefficient has value \(v(a)\) and all higher terms have positive weight tending to infinity. Thus the positive ideal is unchanged in both cases.
+
+We justify the valuation and the independence assertion even in the first case, where weights need not tend to infinity. For two series with attained minima, the least minimizing indices give a unique minimizing pair in the coefficient at their sum. Thus the minimum on \(\Phi(A)\) is multiplicative. The sum inequality is immediate and the extension to \(F\) is contractive, since \(\Phi\) commutes with \(\Delta\) and coefficientwise differentiation does not decrease value. Call this valuation \(w\).
+
+For a nonzero series in \(\Phi(A)\) of minimum weight \(\gamma\), retain at index \(n\) the initial form of its coefficient at value \(\gamma-n\tau\), taking zero for higher value. This gives a formal series in \(T\) over
+\[
+ L\{u\},\qquad L=\operatorname{Frac}(\operatorname{gr}_v F).
+\]
+Here the graded domain has component at \(\lambda\) the quotient of elements of value at least \(\lambda\) by those of larger value. The derivations preserve the filtration and act on each component, and the jets of \(u\) are still algebraically independent over \(L\). Initial series multiply by the finite convolution at each index. For elements of \(w\)-value zero take the ratio of the initial series of numerator and denominator, viewed in \(L\langle u\rangle((T))\). These ratios, together with zero for positive values, embed the residue field into this Laurent series field. Indeed equality of two fractions after reduction means cancellation of the entire initial series of their cross difference, by attainment of minima. The same observation gives compatibility with addition. Differentiation of the series is coefficientwise and agrees with residue differentiation by the quotient rule, including when the differentiated series has zero initial form. (Even when \(w=v\) on \(A\), this series embedding need not coincide with the constant embedding into \(L\); below we use only that it fixes \(K\) and sends the \(r_0\) chosen independent coordinate residues to constants in \(T\).)
+
+For the \(f\) of property 3 let \(H\) be its initial series. Write
+\[
+ H=c+T^l B+\text{terms of higher degree},\qquad c\in L^\times,\quad l\ge1 .
+\]
+The nonzero \(B\) is homogeneous of degree \(l\) in input jets. Set \(g=(\partial_1 f)/f\). Contractivity makes it integral for \(w\). Its residue has series
+\[
+ \frac{\partial_1 H}{H}
+ =\frac{\partial_1 c}{c}+T^l\partial_1(B/c)+\text{terms of higher degree}.
+\]
+The coefficient \(\partial_1(B/c)\) is a nonconstant differential polynomial in \(u\) over \(L\). Indeed, with the first index most significant, the lexicographically highest jet \(\partial^J u\) in \(B\) gives the new jet \(\partial^{J+e_1}u\) with nonzero coefficient. A nonconstant differential polynomial in one free input is differentially transcendental over its coefficient field. Otherwise the input, differentially algebraic over the field generated by the output, would itself be differentially algebraic. This uses the tower rule of \S{}2.
+
+It follows that the residue series of \(g\) is differentially transcendental over \(L\). Translate any proposed polynomial in its jets by the constant series of the jets of \((\partial_1 c)/c\) and use its least homogeneous term, as in Lemma 4.2. The \(r_0\) fixed coordinates have residues in \(L\) since their series are constant. Their residues still form a basis for the coordinate residue field over \(K\) by property 2. All remaining coordinate residues are differentially algebraic over that basis. This proves the proposition.
+\end{proof}
+
+\section{Ground parameters and prime chains}
+
+We give the field-change argument explicitly. Work first over a countable algebraically closed differential field \(K\subset\mathcal U\). Let \(P\) be the prime of \(x\) over \(K\), let \(R\) be the prime of the residue tuple \(b\), and suppose \(g=g(x)\) is a differential rational function integral at this specialization with residue differentially transcendental over \(K\langle b\rangle\). In particular \(g\) itself is differentially transcendental over \(K\).
+
+Let \(z\) be a differential indeterminate, \(B=K\langle z\rangle\), with jets \(z_J=\partial^J z\). Use the lexicographic order on \(\mathbb N^m\), first coordinate most significant. Its order type is \(\omega^m\) by grouping by the first coordinate and inducting. Let \(S_\beta\) be the tail starting at the index of rank \(\beta\) for \(\beta<\omega^m\). Each tail is closed under adding any multi-index. Set
+\[
+ B_\beta=K(z_J:J\in S_\beta).
+\]
+This is a differential subfield, and \(B/B_\beta\) is purely transcendental as an ordinary field extension.
+
+Map \(B_\beta\) into \(F=K\langle x\rangle\) by \(z_J\mapsto\partial^J g\). This field is trivially valued because the jets of the residue of \(g\) are algebraically independent over \(K\). Let \(I_\beta\) be the kernel on \(B_\beta\{X\}\) of evaluation at \(x\) with this parameter map. Its extension \(J_\beta\) to \(B\{X\}\) is prime, since scalar extension is a polynomial extension followed by localization. It is differential since the original ideal is differential and the derivations extend by the product rule. We have
+\[
+ P B\{X\}\subseteq J_\gamma\subsetneq J_\beta\subseteq R B\{X\}
+ \qquad(\beta<\gamma<\omega^m). \tag{12}
+\]
+Indeed \(I_\gamma=I_\beta\cap B_\gamma\{X\}\) and both contract to \(P\) over \(K\). For the last, reduce a relation at \(x\) and use independence of the parameter residues over \(K\langle b\rangle\). Clearing parameter denominators shows that every coefficient in the parameter monomials is a relation at \(b\). This argument does not require the denominator of \(g(x)\) to be nonzero at \(b\).
+
+To see strictness take \(J\in S_\beta\setminus S_\gamma\) and write \(\partial^J g=p_J(x)/q_J(x)\) with \(q_J(x)\ne0\) and polynomials over \(K\) in jets. Then \(q_J(X)z_J-p_J(X)\) belongs to \(J_\beta\) but is nonzero modulo \(J_\gamma\), where \(z_J\) is an independent scalar indeterminate over the quotient before extension. Each \(J_\beta\) has dimension \(d-1\) for \(d=\dim P\). Indeed \(B_\beta\) contains one differentially independent derivative and has differential transcendence degree one. The fraction field of \(B_\beta\{X\}/I_\beta\) is \(F\), so the tower rule gives the assertion there. Scalar extension by independent variables preserves all jet monomial independences.
+
+\textbf{Simultaneous lifting.} Embed \(B\) into \(\mathcal U\) over \(K\). The ideals \(P,R\) extend to primes over \(\mathcal U\) since \(K\) is algebraically closed. Here we use the elementary geometric integrality fact also for domains with infinitely many generators. For example, if a product of two nonzero finite sums in a scalar extension were zero, take the finitely generated coefficient algebra over \(K\) and specialize to \(K\) keeping a nonzero coefficient in a vector space basis for each factor. This is possible by the ordinary Nullstellensatz and would give zero divisors over \(K\).
+
+For primes like \(J_\beta\) geometric splitting is possible. We show how to choose one compatible prime above each. In the following argument all scalar extensions are taken on the underlying jet polynomial rings, with the natural derivations on scalar extensions by differential fields. The scalar extension \(B\{X\}\to\mathcal U\{X\}\) is faithfully flat. For a finite subchain, start at the extension of \(R\), descend by flat going down, and at each step take a minimal prime over the extended ideal inside the prime just found. Its contraction is still exactly the desired prime, by the two inclusions. It is differential by \S{}2. To do this simultaneously give the ordinary prime spectrum the topology of membership and nonmembership tests on individual elements. This spectrum is compact as a closed subset of a product of two-point spaces, by the finite tests for the prime ideal axioms. Exact contraction, inclusion between two ideals (in particular the closed conditions \(P\cdot\mathcal U\{X\}\subseteq\mathfrak q_\beta\subseteq R\cdot\mathcal U\{X\}\) for each chosen prime \(\mathfrak q_\beta\) above \(J_\beta\)) and stability under each derivation are closed conditions. Require also that the chosen prime be minimal over the extended ideal. In the present field extension this can be imposed by closed conditions as follows.
+
+For a domain \(D\) over a field \(B\) and a field extension \(U/B\), choose a transcendence basis \(T_0\) of \(U/B\). First pass to \(B(T_0)\), over which \(D\) remains a domain. Further scalar extension is integral as \(U/B(T_0)\) is algebraic. Thus a prime over zero in \(D\otimes_B B(T_0)\) is minimal by incomparability, and every minimal prime contracts to zero by flat going down. In the preceding construction take \(D=B\{X\}/J_\beta\), \(U=\mathcal U\), and prescribe that contraction, a closed condition. Therefore the simultaneous choices follow by compactness of the product and the finite construction. Strictness survives by the original contractions. Each chosen prime has the same differential dimension as \(J_\beta\). Indeed jet monomials independent over \(B\) remain so over \(B(T_0)\) by the prescribed contraction. Algebraic independence of jets is then preserved under the algebraic extension to \(\mathcal U\). This uses \(B(T_0)\) only as an ordinary field, so stability of that intermediate field under the derivations is unnecessary. This proves that (12) gives a chain over \(\mathcal U\) with the stated dimensions. It also proves the following useful detail. A polynomial over \(K\) outside \(P\) stays outside every lifted middle prime, since all their contractions to \(K\{X\}\) are \(P\).
+
+\section{The catenary and closedness theorems}
+
+\begin{proof}[Proof of Theorem A]
+Work first in affine space. Between \(W\) and \(V\) take a minimal irreducible ambient variety of dimension \(d\) containing \(W\), using the descending chain condition on closed sets. Descend its prime \(P\) and that of \(W\), say \(Q\), to a common small algebraically closed field \(K\) as in \S{}2. Minimality persists for primes between \(P\) and \(Q\) over \(K\), since extension from \(K\) gives primes and preserves dimension and strict inclusions.
+
+Apply Lemma 4.2 to get a valuation on the function field with \(P\subsetneq R\subseteq Q\) on reduction. Minimality gives \(\dim R<d\). Proposition 8.1 produces the rational parameter while retaining \(R\). Section 9 gives a strictly increasing family of subvarieties \(V_\beta=V(\mathfrak q_\beta)\) of dimension \(d-1\) for \(0<\beta<\omega^m\) between \(W\) and the chosen ambient, where even the index-zero prime \(\mathfrak q_0\) contracts to \(P\subsetneq Q\) over \(K\) and hence satisfies \(W\subseteq V(R\cdot\mathcal U\{X\})\subseteq V(\mathfrak q_0)\subsetneq V_\beta\subsetneq V\).
+
+For \(d-e=1\) adjoin \(W\) at zero and \(V\) at \(\omega^m\). For a larger gap, take one of the intermediate members \(Y\) of dimension \(d-1\). By induction go from \(W\) to \(Y\) and then use the case of dimension difference one from \(Y\) to \(V\). The ordinal sum is \(\omega^m\cdot(d-e)\). For quasiprojective varieties restrict to an affine chart meeting \(W\) (passing to a principal affine open \(D(f)\cong\{yf=1\}\) if needed) and take relative closures in \(V\) as in \cite[{Remark 1.5(1)}]{P}. This preserves irreducibility and strict inclusion by intersection back with the chart, and the endpoint closures are the given irreducible varieties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+We give a direct proof that does not need a geometric irreducibility assertion about generic hyperplane sections. The key point is that if a constructible set misses a specialization, we can arrange a pair witnessing the failure with \emph{equal} differential dimensions.
+
+In affine space let \(S\) be a constructible set which is not closed. Choose a missed point in its closure, of prime \(Q\) over \(\mathcal U\). There exists a prime \(P\subseteq Q\) at which \(S\) holds. Indeed write \(S\) as a finite union of opens in irreducible closed sets and take one whose closure contains the point. Choose \(P\) maximal under these conditions by \S{}2. Take \(h\in Q\setminus P\) such that every prime containing \(P\) and avoiding \(h\) belongs to \(S\). For example use the product of the polynomials tested nonzero in the true sign condition at \(P\), since the condition is false at \(Q\).
+
+Apply (1), for the moment over \(\mathcal U\). We have \(P_a=P\) by maximality and \(P\subsetneq R=P_b\subseteq Q\). Also \(R\) is outside \(S\) by maximality. Contract to a countable algebraically closed differential field \(K\) over which \(P,R,Q\) are defined, including \(h\) and the Boolean description of \(S\). Use the same symbols for the contracted primes. The valuation restricts to \(K\langle a\rangle\) and still realizes the two primes. If \(\dim P>\dim R\), apply Proposition 8.1 and \S{}9. Any lifted middle prime strictly contains the original prime over \(\mathcal U\) by its smaller dimension, is contained in the original \(R\), and avoids \(h\) by the contraction detail at the end of \S{}9. This contradicts the original maximality. In particular this use of new ground parameters takes place after descent. Over \(\mathcal U\) the original ideals of \(P,R\) are recovered in full, even though the intermediate ideal involves new parameters. Therefore \(\dim P=\dim R=r\).
+
+Choose \(r\) coordinates differentially independent at \(R\), hence also at \(P\). Localize the two primes over \(K\) by all nonzero differential polynomials over \(K\) on these coordinates. Equivalently treat the chosen coordinates as parameters in their differential rational function field, using the other coordinates as variables. The resulting two primes are nested of dimension zero by the tower rule. They preserve all original conditions by contraction. Embed the parameter field in \(\mathcal U\) over \(K\) by choosing \(r\) independent elements. Choose a minimal prime over the extension of the larger ideal and then a compatible minimal prime over the smaller one by the finite lifting argument of \S{}9. Reinsert the chosen parameter values as the fixed coordinates. We obtain irreducible varieties \(Z'\subset Z\) of differential dimension zero, with \(S\) true generically on \(Z\) and false generically on \(Z'\). Indeed both contractions to \(K\{X\}\) are exactly as prescribed. Thus \(S\cap Z\) is dense and is not closed in \(Z\).
+
+This proves the test, the converse being immediate. The argument is local on a quasiprojective base (reducing to principal affine opens \(D(f)\cong\{yf=1\}\) as above). On an affine open a trace witness can be closed up in the base without changing its dimension, and failure of closedness remains visible on the open. Applied to the complement of a nonempty zero-dimensional closed set \(W\) in a positive-dimensional irreducible variety \(V\), the test produces an irreducible zero-dimensional witness \(Z\) whose generic \(K\)-ideal contains \(I(V)\) (hence \(Z\subseteq V\) is a proper irreducible zero-dimensional subvariety of \(V\)) meeting both \(W\) and \(V\setminus W\). This proves \cite[{Conjecture 5.2}]{FLS}.
+
+Finally, for a differential closed subset of the product of a projective differential variety with a quasiprojective base, the projected set is constructible by \S{}2 on the finitely many charts. Its trace on a zero-dimensional closed subvariety is exactly the projection of the restriction of the closed subset. Hence testing the closed-map property on those bases suffices, as asserted in \cite[{Conjecture 5.3}]{FLS}.
+\end{proof}
+
+\section{Openness over normal targets}
+
+Here we need a fact about the integral closure of a valuation ring with derivations. It can be used without any simultaneous model completion for valued fields with several derivations.
+
+\begin{stmt}{Lemma 11.1}
+Suppose \(F\) is a nontrivially valued field of equicharacteristic zero, with each of its \(m\) commuting derivations contractive. Write \(O\) for the valuation ring and \(C\) for its integral closure in an algebraic closure \(\bar F\). Then every derivation preserves \(C\). For any maximal ideal over the maximal ideal of \(O\), reduction on \(C\) is a differential homomorphism to an algebraic closure of the residue field.
+\end{stmt}
+
+\begin{proof}
+Derivations have unique extensions to algebraic extensions in characteristic zero by implicit differentiation of minimal polynomials. Their commutators vanish there by the same uniqueness. Fix just one derivation. By \cite[{Remark 2.2, \S{}5, Theorem 7.1 and the last paragraph of \S{}7}]{S} with twisting parameter \(e=0\), residue theory that of differentially closed fields of characteristic zero and group theory that of nonzero divisible ordered abelian groups, \(F\) embeds as a valued differential field in a contractive (called monotone in \cite{FFH}) valued differential field whose underlying field is algebraically closed. Here \(v(e)=+\infty>0\), and \cite[{\S{}5}]{S} explicitly allows \(k\models\mathrm{DCF}_0\) and \(G=\mathbb Q\); crucially, \(F\) need not start with enough constants (Scanlon's Axiom 6 is imposed on the target henselian model and achieved on author p.~26 via Proposition 7.19). In the author text the theorem is on p.~10 and the embedding argument on p.~26. Indeed the starting residue field embeds in a differentially closed field and the value group embeds as an ordered subgroup in its divisible hull. The model completion provides a divisible value group, algebraically closed residue field and Hensel's lemma (take ordinary polynomials in Axiom 8). To recall the last algebraic-closure implication, in a finite normal extension the unique extended valuation has the same residue field and value group, by algebraic closedness and divisibility respectively. Thus each nonzero element can be matched in value and leading residue by a base element. All its conjugates have the same leading residue after scaling, by uniqueness. No nonzero element can then have trace zero in residue characteristic zero, ruling out a nontrivial finite normal extension.
+
+Embed \(\bar F\) over \(F\) in this larger field. Each conjugate of \(c\in C\) is integral for the extended valuation. Its derivative is integral there by contractivity. The derivatives of all these conjugates include all conjugates of the derivative, by uniqueness of extension. The monic polynomial formed from these derivatives, with multiplicities, therefore has coefficients in \(F\) of nonnegative value. This proves \(\partial_i c\in C\) for each \(i\), independently of the choice of extension of the valuation.
+
+Let \(\mathfrak n\) be a maximal ideal of \(C\) above the maximal ideal \(\mathfrak m\) of \(O\). The quotient \(C/\mathfrak m C\) is integral over a field, so each of its primes is minimal and hence differential by \S{}2. Here \(\mathfrak m\) is differential by contractivity. The field \(C/\mathfrak n\) is algebraic over \(O/\mathfrak m\) and algebraically closed, since any monic polynomial lifts to one over \(C\) and all its roots in \(\bar F\) are integral over \(O\). This proves the lemma.
+\end{proof}
+
+\begin{stmt}{Lemma 11.2}
+Let \(f:X\to Y\) be as in Theorem C over an algebraically closed differential field \(K\). Let \(a\) be a point of \(Y\) over \(O\) as in Lemma 11.1, with \(K\) trivially valued in \(F\). For a fixed reduction as in that lemma, every geometric fiber point over \(\bar a\) lifts to a point over \(a\) with coordinates in \(C\).
+\end{stmt}
+
+\begin{proof}
+Choose generators for the finite extension of coordinate rings \(K[Y]\subset K[X]\). A \(K\)-linear combination \(l\) of the generators separates the finitely many distinct geometric points above \(\bar a\), since each pair excludes a proper linear subspace of the coefficient space and \(K\) is infinite. The monic minimal polynomial \(P\) of \(l\) over the function field of \(Y\) has coefficients in \(K[Y]\) by normality. By monic division \(K[Y][l]\) is defined over \(K[Y]\) by the single relation \(P\). Every root of \(P(a,Z)\) gives a geometric point over \(a\) by lying over in the integral extension to \(K[X]\), followed by embedding the algebraic residue extension into \(\bar F\). Its coordinates lie in \(C\) by integrality. Factoring \(P(a,Z)\) into linear factors and reducing shows that every special value of \(l\) lifts to a root, even at a multiple root. Separation identifies the reduction of the lifted point with the prescribed point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C]
+This gives an affirmative answer to \cite[{Question 5.13}]{FLS}, whose target is affine space. Take \(K=\mathcal U\). It suffices to treat the image \(S\) of a principal differential open given by \(H\ne0\) on \(X\). This is constructible by \S{}2. At any differential prime of \(Y\), membership means precisely that some geometric fiber point at its fraction field point satisfies \(H\ne0\). Indeed pass to a differentially closed overfield to evaluate the projected formula. All points of the finite fiber there are algebraic over the starting field, with unique differential structure on the algebraic closure.
+
+Suppose a point of \(S\) lies in the closure of its complement. As in \S{}10 take a maximal prime \(P\) inside the prime \(Q\) of this point at which the complement holds, and select \(h\in Q\setminus P\) forcing the complement on the part of \(V(P)\) where \(h\) does not vanish. The specialization (1) gives an integral point \(a\) satisfying the complement, with residue \(b\) satisfying \(S\) by maximality. Apply Lemma 11.2 to a geometric fiber point over \(b\) satisfying \(H\ne0\), viewing it in the algebraically closed residue field \(C/\mathfrak n\) via a \(\mathcal U\langle b\rangle\)-embedding of algebraic closures (automatically differential by uniqueness of derivation extensions in characteristic zero). Lemma 11.1 makes reduction differential, so \(H\) is nonzero at the lift. This contradicts the complement at \(a\).
+\end{proof}
+
+\textbf{Ordinary arcs.} The answer to \cite[{Question 5.14}]{FLS} is negative for the inverse-limit Zariski topology on the prolongation limit \(V_\infty=\varprojlim \tau_n V\) (which coincides with the arc space when \(V\) is defined over constants with one derivation). Already over constants with one derivation, the finite open map \(x\mapsto x^2\) on the affine line has arc image containing the zero arc but missing every arc \(ct\) for \(c\ne0\) (indeed it already fails to be open at level \(\tau_1\), where \((a_0,a_1)\mapsto (a_0^2,2a_0a_1)\) has image \(\{b_0\ne0\}\cup\{(0,0)\}\)). Such an arc cannot be a square even after a coefficient field extension, by its order. The line of arcs \(ct\) meets the image just at zero, so the image is not open.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{FFH}
+
+\bibitem[Co]{Co} R. M. Cohn, Solutions in the general solution, in \emph{Contributions to Algebra}, Academic Press, 1977, 117--128.
+
+\bibitem[FFH]{FFH} J. Fang, J. Freitag and M. Harrison-Trainor, The Ritt problem is decidable, preprint, arXiv:2611.27008 (2026).
+
+\bibitem[FLS]{FLS} J. Freitag, O. Le\'on S\'anchez and W. Simmons, On linear dependence over complete differential algebraic varieties, \emph{Comm. Algebra} 44 (2016), 2645--2669.
+
+\bibitem[Jo]{Jo} J. Johnson, Differential dimension polynomials and a fundamental theorem on differential modules, \emph{Amer. J. Math.} 91 (1969), 239--248; and K\"ahler differentials and differential algebra, \emph{Ann. of Math.} 89 (1969), 92--98; and A notion of Krull dimension for differential rings, \emph{Comment. Math. Helv.} 44 (1969), 207--216.
+
+\bibitem[Ko]{Ko} E. R. Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics 54, Academic Press, 1973.
+
+\bibitem[Mc]{Mc} T. McGrail, The model theory of differential fields with finitely many commuting derivations, \emph{J. Symbolic Logic} 65 (2000), 885--913.
+
+\bibitem[Mo]{Mo} S. D. Morrison, Differential specializations in integral and algebraic extensions, \emph{Amer. J. Math.} 100 (1978), 245--261.
+
+\bibitem[P]{P} W. Y. Pong, Chains of differential subvarieties in an algebraic variety, \emph{J. Algebra} 248 (2002), 755--764.
+
+\bibitem[Pi]{Pi} D. Pierce, Fields with several commuting derivations, \emph{J. Symbolic Logic} 79 (2014), 1--19.
+
+\bibitem[Ro]{Ro} A. Rosenfeld, Specializations in differential algebra, \emph{Trans. Amer. Math. Soc.} 90 (1959), 394--407.
+
+\bibitem[S]{S} T. Scanlon, A model complete theory of valued D-fields, \emph{J. Symbolic Logic} 65 (2000), 1758--1784.
+
+\end{thebibliography}
+
+\end{document}

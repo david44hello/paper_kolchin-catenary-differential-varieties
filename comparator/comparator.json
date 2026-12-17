@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Kolchin",
+  "definition_names": [],
+  "theorem_names": [
+    "Kolchin.sec9_lex_order_type",
+    "Kolchin.sec9_tail_add",
+    "Kolchin.sec2_kolchin_noetherian",
+    "Kolchin.sec2_minimal_prime_differential",
+    "Kolchin.sec2_basis_extension",
+    "Kolchin.sec9_simultaneous_lifting",
+    "Kolchin.sec9_one_block",
+    "Kolchin.lemma_3_1",
+    "Kolchin.lemma_4_2",
+    "Kolchin.thmA",
+    "Kolchin.thmA_point",
+    "Kolchin.thmB",
+    "Kolchin.fls_conj_5_2",
+    "Kolchin.arcs_tau1",
+    "Kolchin.arcs_sq_finite_open",
+    "Kolchin.arcs_inf"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
