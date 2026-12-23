@@ -24,13 +24,16 @@
 \subjclass[2020]{Primary 12H05; Secondary 03C60, 13N15, 12J10}
 \keywords{Kolchin topology, differential algebraic varieties, catenary problem, Krull dimension, differential completeness, valued differential fields}
 
+\usepackage{xurl}
+\usepackage{enumitem}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25322314}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/UBOPR.MSPZN}{mathpreprints.org/UBOPR.MSPZN}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -39,9 +42,17 @@ We prove Kolchin's catenary conjecture in characteristic zero for every finite n
 
 We also prove that a Kolchin constructible set is closed if its intersection with every subvariety of differential dimension zero is closed there. This gives the conjectured criterion of Freitag, Le\'on S\'anchez and Simmons for differential completeness. We answer their openness question for finite maps by proving that every finite dominant morphism of irreducible affine algebraic varieties with normal target is Kolchin open.
 
-The central step deforms a valued specialization until a differential rational function acquires a differentially transcendental residue. We construct the valuation by weighted Taylor expansion and control the deformation by a growth theorem for iterated derivations with independent differential indeterminates. The tails of the lexicographic ordering of mixed derivatives of one parameter then give an entire block of length \(\omega^m\). Elementary steps of the proofs are verified in Lean.\footnotemark
+The central step deforms a valued specialization until a differential rational function acquires a differentially transcendental residue. We construct the valuation by weighted Taylor expansion and control the deformation by a growth theorem for iterated derivations with independent differential indeterminates. The tails of the lexicographic ordering of mixed derivatives of one parameter then give an entire block of length \(\omega^m\).\footnotemark[2]
 \end{abstract}
-\footnotetext{In Lean 4 we verify Lemma 3.1, the Noetherian property of the Kolchin topology (Section 2), the construction in Section 9 of a chain of length $\omega^m$ from a residue parameter, and the negative answer for prolongation spaces in Section 11. For affine varieties, we derive Theorem A, the first assertion of Theorem B, and the weak catenary conjecture \cite[Conjecture 5.2]{FLS} in Lean 4 from one input taken as a hypothesis: the residue parameter given by Sections 3--8. Theorem C remains outside this formalization. The proofs were checked with \texttt{lake comparator} using \texttt{nanoda} 0.4.32. Lean source: \url{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{5.4}{6.0}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}[topsep=1pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 21:44 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25322314}{doi:10.5281/zenodo.25322314} (latest \href{https://doi.org/10.5281/zenodo.25322313}{25322313}) $\cdot$ \href{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03681}{Hexagon 2612.03681}
+\item \textbf{2026-12-23, 12:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25566185}{doi:10.5281/zenodo.25566185} $\cdot$ \href{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 10 of 16 checked statements are proved unconditionally (the Noetherian Kolchin topology, minimal differential prime, and differential transcendence basis extension results of~Section~2, Lemma~3.1, the lexicographic order type, tail closure, and simultaneous differential-prime lifting results of~Section~9, and the three arc-space and prolongation-space statements of~Section~11), and 6 (Lemma~4.2, the~Section~9 one-block chain construction, and affine forms of~Theorem~A, Theorem~A through a point, the first sentence of~Theorem~B, and the weak catenary conjecture of Freitag--Le\'on S\'anchez--Simmons) are proved from unformalized results of this paper (the variations of~Lemma~4.1 for~Lemma~4.2, and the residue-parameter output of~Sections~3--8 for the five block and affine geometric statements), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~C, Theorem~B for projective varieties, Theorem~A for quasiprojective varieties, Lemma~4.1, Theorem~5.1, Proposition~8.1, and~Lemmas~11.1 and~11.2 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -468,7 +479,7 @@ Suppose a point of \(S\) lies in the closure of its complement. As in \S{}10 tak
 \textbf{Ordinary arcs.} The answer to \cite[{Question 5.14}]{FLS} is negative for the inverse-limit Zariski topology on the prolongation limit \(V_\infty=\varprojlim \tau_n V\) (which coincides with the arc space when \(V\) is defined over constants with one derivation). Already over constants with one derivation, the finite open map \(x\mapsto x^2\) on the affine line has arc image containing the zero arc but missing every arc \(ct\) for \(c\ne0\) (indeed it already fails to be open at level \(\tau_1\), where \((a_0,a_1)\mapsto (a_0^2,2a_0a_1)\) has image \(\{b_0\ne0\}\cup\{(0,0)\}\)). Such an arc cannot be a square even after a coefficient field extension, by its order. The line of arcs \(ct\) meets the image just at zero, so the image is not open.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{FFH}
 

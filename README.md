@@ -1,27 +1,26 @@
 # Kolchin's Catenary Conjecture Proved for Every Differential Variety
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Kolchin's Catenary Conjecture Proved for Every Differential Variety*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/UBOPR.MSPZN  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25566185  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25322313  
+**Hexagon:** https://hexagonmath.org/2612.03681  
 
 ## Summary
 
-We prove Kolchin's catenary conjecture in characteristic zero for every finite number `m >= 1` of commuting derivations: through every point of an irreducible differential algebraic variety of differential dimension `d` (with no regularity hypothesis) there is a strictly increasing chain of irreducible differential subvarieties of ordinal length `ω^m · d` ending at the variety, and from any irreducible subvariety of differential dimension `e < d` the length `ω^m · (d - e)` is attained. We also prove that a Kolchin constructible set is closed if its intersection with every differential-dimension-zero subvariety is closed there (yielding the conjectured differential completeness criterion of Freitag, León Sánchez, and Simmons), and prove that every finite dominant morphism of irreducible affine algebraic varieties with normal target is Kolchin open.
+We prove Kolchin's catenary conjecture in characteristic zero for every finite number `m >= 1` of commuting derivations: through every point (or irreducible subvariety of differential dimension `e < d`) of an irreducible differential algebraic variety of differential dimension `d`, there is a strictly increasing chain of irreducible differential subvarieties of ordinal length `ω^m · d` (respectively `ω^m · (d − e)`). We also establish the conjectured zero-dimensional closedness criterion of Freitag, León Sánchez, and Simmons for differential completeness, and prove that every finite dominant morphism of irreducible affine algebraic varieties with normal target is Kolchin open.
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/kolchin_catenary_differential_varieties_v1.pdf` | Frozen `v1` manuscript PDF (16 pages) |
-| `paper/kolchin_catenary_differential_varieties.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`Kolchin`, `10` unconditional `PROVED` + `6` conditional `PROVED GIVEN` = `16` mapped declarations across `47` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/kolchin_catenary_differential_varieties_v2.pdf` — Frozen `v2` manuscript PDF (16 pages).
+- `paper/kolchin_catenary_differential_varieties_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`10` unconditional `PROVED` + `6` conditional `PROVED GIVEN` = `16` mapped declarations, `0` custom axioms; Theorem C and Sections 3–8 deformation machinery kept in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, checked with `lake comparator` using `nanoda 0.4.32`) Lemma 3.1, the Noetherian property of the Kolchin topology (Section 2), the Section 9 construction of a chain of length `ω^m` from a residue parameter, and the negative answer for prolongation spaces in Section 11, and for affine varieties derive Theorem A, the first assertion of Theorem B, and the weak catenary conjecture `[FLS, Conjecture 5.2]` from one explicit hypothesis (`FreeParameterStep`, the residue parameter from Sections 3–8). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_kolchin-catenary-differential-varieties/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 10 of 16 checked statements are proved unconditionally (the Noetherian Kolchin topology, minimal differential prime, and differential transcendence basis extension results of Section 2, Lemma 3.1, the lexicographic order type, tail closure, and simultaneous differential-prime lifting results of Section 9, and the three arc-space and prolongation-space statements of Section 11), and 6 (Lemma 4.2, the Section 9 one-block chain construction, and affine forms of Theorem A, Theorem A through a point, the first sentence of Theorem B, and the weak catenary conjecture of Freitag–León Sánchez–Simmons) are proved from unformalized results of this paper (the variations of Lemma 4.1 for Lemma 4.2, and the residue-parameter output of Sections 3–8 for the five block and affine geometric statements), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem C, Theorem B for projective varieties, Theorem A for quasiprojective varieties, Lemma 4.1, Theorem 5.1, Proposition 8.1, and Lemmas 11.1 and 11.2 are not formalized as stated.
 
 ## How to Verify
 
